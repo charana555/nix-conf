@@ -161,6 +161,12 @@ in
           "--"
         ];
       };
+
+      # /mcp = full 100+ tool mode (vs /minimal, /code); OAuth on first connect
+      postman = {
+        type = "remote";
+        url = "https://mcp.postman.com/mcp";
+      };
     }
     # s-ai's canonical set includes codegraph, which older nixpkgs pins do
     # not ship. s-ai.mcp.servers merges as plain attrs: defining a server
