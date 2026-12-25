@@ -154,7 +154,6 @@ in
   hm.hyprlock.enable = false;
   hm.wallpaper.enable = false;
   hm.apps.bitwarden.enable = true;
-  hm.apps.nextcloud.enable = true;
   hm.apps.discord.enable = true;
   hm.apps.whatsapp.enable = true;
   hm.apps.steam.enable = true;

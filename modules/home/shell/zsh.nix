@@ -40,6 +40,7 @@ in
       dsd = "ssh dsd";
       cvps = "ssh -i ~/.ssh/id_ed25519 ubuntu@80.225.224.42";
       pvps = "ssh -i ~/.ssh/id_ed25519 ubuntu@140.245.225.52";
+      tvps = "ssh -i ~/.ssh/id_ed25519 ubuntu@129.203.52.125";
       server = "ssh -o MACs=hmac-sha2-512-etm@openssh.com charana.c@100.112.214.101 -i ~/.ssh/id_ed25519";
     };
 
