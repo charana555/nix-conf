@@ -193,15 +193,18 @@ in
   # Runs ahead of both link-time check nodes: checkLinkTargets fires before
   # writeBoundary and would otherwise refuse to clobber the directory, and
   # checkFilesChanged cmp's every target against the new generation.
-  home.activation.ocvConfigRoot = lib.hm.dag.entryBefore [
-    "checkFilesChanged"
-    "checkLinkTargets"
-  ] ''
-    # clear the way for the symlink below: the dir only ever holds
-    # service-ocv.json, which the opencode service regenerates on next
-    # launch (it is not running during activation)
-    $DRY_RUN_CMD rm -rf "$HOME/.config/ocv"
-  '';
+  home.activation.ocvConfigRoot =
+    lib.hm.dag.entryBefore
+      [
+        "checkFilesChanged"
+        "checkLinkTargets"
+      ]
+      ''
+        # clear the way for the symlink below: the dir only ever holds
+        # service-ocv.json, which the opencode service regenerates on next
+        # launch (it is not running during activation)
+        $DRY_RUN_CMD rm -rf "$HOME/.config/ocv"
+      '';
 
   # opencode's TUI rewrites cli.json in place (settings dialog), replacing
   # the store symlink with a regular file; force keeps the next deploy from

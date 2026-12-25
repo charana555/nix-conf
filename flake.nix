@@ -52,6 +52,15 @@
     caelestia = {
       url = "github:caelestia-dots/shell";
       inputs.nixpkgs.follows = "nixpkgs";
+      # caelestia's lock pins quickshell at outfoxxed/quickshell, which moved
+      # to quickshell/quickshell and now 401s; follow our pin at the new URL
+      inputs.quickshell.follows = "quickshell";
+    };
+
+    # Same rev caelestia's lock pins, fetched from the repo's new location
+    quickshell = {
+      url = "git+https://git.outfoxxed.me/quickshell/quickshell?rev=9b0f339b19057f4731bf3b48293307d7ef241671";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
 
     # nix-index database (`,` command)
