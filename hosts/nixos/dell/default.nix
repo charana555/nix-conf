@@ -112,6 +112,10 @@ in
   # Without upowerd the bar shows "no battery detected".
   services.upower.enable = true;
 
+  # k3s agent node: must stay reachable over tailscale, no sleep/suspend
+  systemd.targets.sleep.enable = false;
+  systemd.targets.suspend.enable = false;
+
   users = {
     defaultUserShell = pkgs.zsh;
     users.${me.username} = {

@@ -2,12 +2,16 @@
   lib,
   config,
   pkgs,
+  osConfig,
   ...
 }:
 let
   # caelestia hosts lock through the shell's IPC; others use hyprlock
   cael = config.apps.caelestia.enable;
   caelestia-shell = "${config.programs.caelestia.package}/bin/caelestia-shell";
+  # hosts that disable suspend.target (k3s nodes that must stay reachable)
+  # must not try to suspend; standalone HM has no osConfig, default to true
+  canSuspend = osConfig.systemd.targets.suspend.enable or true;
 in
 {
   services.hypridle = {
@@ -42,6 +46,8 @@ in
             on-timeout = "hyprctl dispatch dpms off";
             on-resume = "hyprctl dispatch dpms on";
           }
+        ]
+        ++ lib.optionals canSuspend [
           {
             timeout = timeout + 60;
             on-timeout = "${lib.getExe' pkgs.systemd "systemctl"} suspend";
