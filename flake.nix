@@ -39,8 +39,11 @@
     # Kernel
     nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
 
-    # Wayland compositor
-    hyprland.url = "github:hyprwm/Hyprland";
+    # Wayland compositor. Pinned to v0.56.2: the last release that still
+    # reads hyprland.conf as a fallback (v0.57+ are lua-config-only, and
+    # HM cannot generate the new lua API yet). Revisit when HM's
+    # configType = "lua" targets a released Hyprland.
+    hyprland.url = "github:hyprwm/Hyprland/v0.56.2";
     hyprland-contrib = {
       url = "github:hyprwm/contrib";
       inputs.nixpkgs.follows = "nixpkgs";
