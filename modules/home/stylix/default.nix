@@ -16,13 +16,4 @@
 
   # btop theme derivation requires x86_64-linux builder
   config.stylix.targets.btop.enable = !pkgs.stdenv.hostPlatform.isDarwin;
-
-  # stylix hyprland target checks this attribute which doesn't exist
-  # in current home-manager. Define it so the target doesn't error.
-  options.wayland.windowManager.hyprland.configType = lib.mkOption {
-    type = lib.types.str;
-    default = "hyprlang";
-    readOnly = true;
-    visible = false;
-  };
 }

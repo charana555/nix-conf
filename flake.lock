@@ -429,7 +429,9 @@
         "nixpkgs": [
           "nixpkgs"
         ],
-        "quickshell": "quickshell"
+        "quickshell": [
+          "quickshell"
+        ]
       },
       "locked": {
         "lastModified": 1795615620,
@@ -4227,7 +4229,6 @@
     "quickshell": {
       "inputs": {
         "nixpkgs": [
-          "caelestia",
           "nixpkgs"
         ]
       },
@@ -4238,11 +4239,12 @@
         "rev": "9b0f339b19057f4731bf3b48293307d7ef241671",
         "revCount": 879,
         "type": "git",
-        "url": "https://git.outfoxxed.me/outfoxxed/quickshell"
+        "url": "https://git.outfoxxed.me/quickshell/quickshell"
       },
       "original": {
+        "rev": "9b0f339b19057f4731bf3b48293307d7ef241671",
         "type": "git",
-        "url": "https://git.outfoxxed.me/outfoxxed/quickshell"
+        "url": "https://git.outfoxxed.me/quickshell/quickshell"
       }
     },
     "root": {
@@ -4267,6 +4269,7 @@
         "nvix": "nvix_2",
         "openagents-control": "openagents-control",
         "pixie-sddm": "pixie-sddm",
+        "quickshell": "quickshell",
         "s-ai": "s-ai_2",
         "sops-nix": "sops-nix_2",
         "stylix": "stylix_2",

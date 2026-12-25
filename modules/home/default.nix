@@ -21,6 +21,15 @@
     defaultSopsFile = ../../secrets/keys.yaml;
   };
 
+  # Standalone HM evaluates its own pkgs, so unfree/insecure permissions
+  # live here; on NixOS (submodule) they must come from the system config
+  # or HM's disabled nixpkgs module fails its assertion.
+  nixpkgs.config = lib.mkIf (!config.submoduleSupport.enable) {
+    allowUnfree = true;
+    # tmate: no upstream release since 2019-11 (CVE-2018-19387) but still used
+    permittedInsecurePackages = [ "tmate-unstable-2022-08-07" ];
+  };
+
   nix.package = lib.mkDefault pkgs.nix;
   nix.settings.experimental-features = [
     "nix-command"
@@ -28,8 +37,4 @@
   ];
 
   programs.home-manager.enable = true;
-
-  nixpkgs.config.allowUnfree = true;
-  # tmate: no upstream release since 2019-11 (CVE-2018-19387) but still used
-  nixpkgs.config.permittedInsecurePackages = [ "tmate-unstable-2022-08-07" ];
 }
