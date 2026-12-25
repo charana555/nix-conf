@@ -39,11 +39,13 @@
     # Kernel
     nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
 
-    # Wayland compositor. Pinned to v0.56.2: the last release that still
+    # Wayland compositor. Pinned to v0.56.1: the last release that still
     # reads hyprland.conf as a fallback (v0.57+ are lua-config-only, and
-    # HM cannot generate the new lua API yet). Revisit when HM's
-    # configType = "lua" targets a released Hyprland.
-    hyprland.url = "github:hyprwm/Hyprland/v0.56.2";
+    # HM cannot generate the new lua API yet) AND builds in the sandbox -
+    # v0.56.2's own nixpkgs pin has glaze 8.0.0, which fails its cmake
+    # `find_package(glaze 7...<8)` and falls back to a network FetchContent.
+    # Revisit when HM's configType = "lua" targets a released Hyprland.
+    hyprland.url = "github:hyprwm/Hyprland/v0.56.1";
     hyprland-contrib = {
       url = "github:hyprwm/contrib";
       inputs.nixpkgs.follows = "nixpkgs";

@@ -11,6 +11,9 @@ in
 {
   wayland.windowManager.hyprland = {
     enable = true;
+    # pinned hyprland (v0.56.x) reads hyprland.conf; HM's default flips to
+    # "lua" at stateVersion 26.05, which this hyprland cannot parse
+    configType = "hyprlang";
     settings = {
       "$mod" = "SUPER";
 
