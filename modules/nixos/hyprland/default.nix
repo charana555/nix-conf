@@ -5,6 +5,7 @@
 }:
 let
   hyprPkgs = inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system};
+  hypr-pkgs = inputs.hyprland.inputs.nixpkgs.legacyPackages.${pkgs.stdenv.hostPlatform.system};
 in
 {
   imports = inputs.nix-wire.lib.autoImport ./.;
@@ -24,13 +25,14 @@ in
     portalPackage = hyprPkgs.xdg-desktop-portal-hyprland;
   };
 
-  # Root nixpkgs mesa stays coherent with the running kernel; the old
-  # hyprland-pin mesa paired the Nov kernel with July userspace, which
-  # crashed Hyprland at EGL init once the bumped cachyos kernel booted
+  # glvnd resolves EGL vendors from /run/opengl-driver, so the system
+  # mesa loads inside hyprland's process and must share the hyprland
+  # pin's nixpkgs snapshot: Nov mesa's libgallium needs GLIBC_2.43,
+  # the July-built hyprland runs on glibc 2.42
   hardware.graphics = {
-    package = pkgs.mesa;
+    package = hypr-pkgs.mesa;
     enable32Bit = true;
-    package32 = pkgs.pkgsi686Linux.mesa;
+    package32 = hypr-pkgs.pkgsi686Linux.mesa;
   };
 
   nix.settings = {
