@@ -43,13 +43,15 @@
     # fix for 6.18.65+.
     nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/6472f543b68e0b874603ad944419747815cfeb7a";
 
-    # Wayland compositor. Pinned to v0.56.1: the last release that still
-    # reads hyprland.conf as a fallback (v0.57+ are lua-config-only, and
-    # HM cannot generate the new lua API yet) AND builds in the sandbox -
-    # v0.56.2's own nixpkgs pin has glaze 8.0.0, which fails its cmake
-    # `find_package(glaze 7...<8)` and falls back to a network FetchContent.
-    # Revisit when HM's configType = "lua" targets a released Hyprland.
-    hyprland.url = "github:hyprwm/Hyprland/v0.56.1";
+    # Wayland compositor. Pinned to the pre-bump master rev (0.55.0):
+    # 0.55.0 and 0.57.0 both ran fine on this machine, while 0.56.1
+    # crashed at backend init on every boot across kernel 6.18.38/65 and
+    # mesa 26.1.5/26.3.1 (suspect: hyprland 0.56.x or its aquamarine
+    # 0.13.0 on the hybrid-nouveau dGPU). 0.55.0 still reads
+    # hyprland.conf. Upgrading past 0.56 requires the lua config
+    # migration (0.57+ are conf-less) - do that with a release built on
+    # aquamarine >= 0.16.
+    hyprland.url = "github:hyprwm/Hyprland/4afc273db287ad4069cc8ab3edff4a09c31d3410";
     hyprland-contrib = {
       url = "github:hyprwm/contrib";
       inputs.nixpkgs.follows = "nixpkgs";
