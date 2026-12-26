@@ -36,8 +36,12 @@
     disko.url = "github:nix-community/disko";
     disko.inputs.nixpkgs.follows = "nixpkgs";
 
-    # Kernel
-    nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
+    # Kernel. Pinned to the July rev (kernel 6.18.38, the rev the root lock
+    # used before the Nov bump): every boot of 6.18.65 crashed Hyprland at
+    # graphics init regardless of mesa version (26.1.5 and 26.3.1 both fail;
+    # both worked on 6.18.38). Unpin only together with a graphics-stack
+    # fix for 6.18.65+.
+    nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/6472f543b68e0b874603ad944419747815cfeb7a";
 
     # Wayland compositor. Pinned to v0.56.1: the last release that still
     # reads hyprland.conf as a fallback (v0.57+ are lua-config-only, and
